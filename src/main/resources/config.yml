@@ -1,0 +1,159 @@
+# ============================================================
+#  Hunters - Battle Royale yapilandirmasi
+# ============================================================
+config-version: 3
+language: tr
+world: world
+
+lobby:
+  set: false
+  world: world
+  x: 0
+  y: 100
+  z: 0
+  yaw: 0
+  pitch: 0
+
+game:
+  min-players: 2
+  max-players: 24
+  countdown-seconds: 15
+  # Yere indikten sonra PvP kapali sure (saniye). Ucus bittiginde baslar.
+  grace-period-seconds: 25
+  intermission-seconds: 25
+  auto-next-round: true
+  scatter:
+    min-distance-between-players: 40
+    max-attempts-per-player: 60
+
+# Oyuncularin havada bekledigi ucak
+flight:
+  # Ucagin hizi (blok/tick). 0.35 = 7 blok/sn
+  speed: 0.35
+  # Ucus yuksekligi (dunya limitine gore kirpilir)
+  height: 200
+  # Parasut bu yuksekligin altinda otomatik acilir (yerden blok)
+  chute-height: 45
+
+border:
+  center-x: 0
+  center-z: 0
+  start-size: 320
+  warning-distance: 5
+  # Sinir boyunca sis efekti
+  fog: true
+  # Her fazda merkez hareketi (blok); 0 = sabit merkez
+  move-distance: 24
+  initial-damage: 0.5
+  # Cok asamali kuculme:
+  #   delay    = onceki asamadan sonra bekleme (sn)
+  #   new-size = yeni cap (blok)
+  #   duration = kuculme suresi (sn)
+  #   damage   = bu asamada sinir disindaki saniye basina hasar
+  phases:
+    - {delay: 120, new-size: 220, duration: 90, damage: 0.5}
+    - {delay: 90, new-size: 150, duration: 75, damage: 1.0}
+    - {delay: 75, new-size: 90, duration: 60, damage: 1.5}
+    - {delay: 60, new-size: 50, duration: 50, damage: 2.0}
+    - {delay: 45, new-size: 25, duration: 40, damage: 3.0}
+    - {delay: 30, new-size: 10, duration: 30, damage: 4.0}
+    - {delay: 20, new-size: 5, duration: 25, damage: 5.0}
+
+# Alan kuculunce periyodik olarak oyuncularin yeri acik edilir
+# size-threshold: sinir capi bu degerin altina inince baslar (220 = ilk kuculme bittiginde)
+reveal:
+  enabled: true
+  # Sinir capi bu degerin altina inince baslar
+  size-threshold: 220
+  interval-seconds: 45
+  glow-seconds: 6
+
+loot:
+  chests-per-round: 60
+  # false: sandik parlamasi yalnizca gorus hatti aciksa (duvar arkasindan gorunmez)
+  glow-through-walls: false
+  glow-range: 40
+  # Normal / Nadir / Efsanevi sandik olasiliklari
+  tier-weights:
+    common: 62
+    rare: 28
+    epic: 10
+
+# Silah eklentileri (sandiktan cikar, Shift+Sag tik ile menusden takilir)
+attachments:
+  # Bir silaha ayni anda takilabilecek eklenti sayisi (1-9)
+  max-slots: 3
+
+# Airdrop: tur sirasinda gokyuzunden sandik iner
+airdrop:
+  enabled: true
+  # Aktif tur basladiktan (guvenli sure bittikten) kac saniye sonra ilk airdrop
+  first-delay-seconds: 75
+  # Sonraki airdroplar arasi saniye
+  interval-seconds: 120
+  # Tur basina en fazla airdrop sayisi
+  max-drops-per-round: 3
+  # Sandigin yerden yuksekligi (blok)
+  fall-height: 45
+  # Dusme hizi (blok/tick)
+  fall-speed: 0.55
+
+# Sag ust kill feed (HUD paketi acikken resource pack ile cizilir)
+killfeed:
+  enabled: true
+  lines: 5
+  duration-seconds: 8
+
+# Resource pack + core shader HUD (minimap, kill feed, bildirimler)
+# Paket sunucu tarafindan uretilir ve eklentinin kendi HTTP sunucusundan dagitilir.
+# Desteklenen istemci: Minecraft 1.21.11 (resource pack format 75+).
+hud:
+  enabled: true
+  # external: pack.zip dosyasini kendin yukle ve public-url gir
+  hosting: internal
+  # Gomulu HTTP sunucusu portu (firewall/port yonlendirme gerekebilir)
+  port: 8123
+  # Oyuncularin indirecegi tam adres; bos ise http://<sunucu-adresi>:<port>/hunters-hud.zip
+  public-url: ""
+  # true: paketi reddeden oyuncu oyuna giremez
+  required: false
+  # Resource pack formati (1.21.11 = 75). 75 altinda HUD eski actionbar/title moduna duser.
+  pack-format: 75
+
+# Sag ust minimap (HUD paketi ile cizilir; paket yoksa devre disi)
+minimap:
+  enabled: true
+  # Minimap yaricapi (blok)
+  range: 64
+  # Alanın tamamını göstermek için otomatik uzaklaş
+  auto-zoom: true
+
+kit:
+  enabled: true
+
+scoreboard:
+  enabled: true
+
+stats:
+  enabled: true
+
+grapple:
+  max-charges: 4
+  regen-amount: 2
+  regen-seconds: 20
+  range: 45
+  speed: 0.95
+
+stamina:
+  max: 100
+  sprint-per-second: 10
+  regen-delay-ticks: 40
+  regen-per-second: 12
+  # Tükenince yeniden koşmak için gereken yüzde
+  resume-percent: 20
+
+parkour:
+  slide-cooldown-ticks: 30
+  climb-max-ticks: 18
+  # Takla: yere inerken shift ile hasar bu carpanla azalir
+  roll-damage-multiplier: 0.2

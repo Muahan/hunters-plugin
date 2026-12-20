@@ -1,0 +1,18 @@
+name: Hunters
+version: '1.3.0'
+main: com.muahan.hunters.HuntersPlugin
+api-version: '1.21'
+description: Tur bazli battle royale oyun modu (airdrop, silah eklentileri, yedek mermi, kill feed, resource pack HUD).
+authors: [Muahan]
+website: https://github.com/Muahan/hunters-plugin
+
+commands:
+  hunters:
+    description: Hunters ana komutu
+    usage: "/hunters [start|stop|setlobby|setcenter|stats|items|gun|attachment|ammo|airdrop|testchest|reload]"
+    aliases: [hun]
+
+permissions:
+  hunters.admin:
+    description: Hunters yonetici komutlari (start, stop, setlobby, setcenter, items, gun, attachment, ammo, airdrop, testchest, reload)
+    default: op

@@ -1,0 +1,7 @@
+# hunters-config-version: 2
+# Baslangic kit'i. Satir: "<material|ozel:id> <adet>"
+items:
+  - "hunters:knife 1"
+  - "hunters:grapple 1"
+  - "hunters:bandage 2"
+  - "OAK_PLANKS 16"
